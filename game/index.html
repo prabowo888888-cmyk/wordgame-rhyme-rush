@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhyme Rush — a word game with a twist</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud" hidden>
+    <div class="brand">♪ RHYME <small>RUSH</small></div>
+    <div class="spacer"></div>
+    <div class="hud-item" id="hud-round">ROUND 1 / 3</div>
+    <div class="hud-item" id="hud-time">⏱ 0:45</div>
+    <div class="hud-item" id="hud-score">SCORE 0</div>
+    <div class="hud-item muted" id="hud-best">BEST 0</div>
+  </header>
+
+  <section class="screen" id="screen-title">
+    <div class="best-line" id="title-best">BEST 0</div>
+    <h1>♪ RHYME <span class="gold">RUSH</span></h1>
+    <p class="tagline">How many words can you rhyme before the clock runs out?</p>
+    <div class="rules">
+      <div class="rule">
+        <span class="num">1</span><h2>RHYME IT</h2>
+        <p>Type a word that rhymes with the big word — LIGHT → NIGHT, BRIGHT, FLIGHT. Every rhyme scores.</p>
+      </div>
+      <div class="rule">
+        <span class="num">2</span><h2>DODGE THE BANNED LETTER</h2>
+        <p>Each round bans one letter. A rhyme carrying it is refused, even if it rhymes!</p>
+      </div>
+      <div class="rule">
+        <span class="num">3</span><h2>CHASE THE BONUS LETTER</h2>
+        <p>Rhymes with the gold bonus letter score DOUBLE. Streaks add +5 a hit. 3 rounds × 45 seconds.</p>
+      </div>
+    </div>
+    <p class="controls-line">Controls: <b>type a word</b> + <b>Enter</b> (or click SUBMIT) · <b>click START</b> to play · mouse &amp; keyboard</p>
+    <button class="big-button" id="start-button" type="button">▶ START RHYMING</button>
+  </section>
+
+  <section class="screen" id="screen-play" hidden>
+    <div class="play-left">
+      <div class="prompt-label">RHYME WITH</div>
+      <div id="seed-word">LIGHT</div>
+      <div class="letter-badges">
+        <span class="badge bonus" id="bonus-letter">★ BONUS LETTER “G” = ×2 POINTS</span>
+        <span class="badge banned" id="banned-letter">⛔ BANNED LETTER “K” — rhymes with it are refused!</span>
+      </div>
+      <div class="guess-row">
+        <input id="guess-input" type="text" autocomplete="off" autocapitalize="characters"
+               placeholder="Type a rhyme…" aria-label="Type a word that rhymes">
+        <button id="guess-submit" type="button">SUBMIT ↵</button>
+      </div>
+      <p class="feedback" id="feedback"></p>
+      <div id="streak" hidden></div>
+    </div>
+    <div class="play-right">
+      <div class="panel">
+        <div id="found-count">FOUND 0 / 12 RHYMES</div>
+        <div id="found-chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-end" hidden>
+    <h1>⏱ TIME'S UP!</h1>
+    <div id="end-score">0</div>
+    <div id="end-rank">RHYME ROOKIE</div>
+    <div class="end-stats">
+      <span id="end-words">0 rhymes found</span> ·
+      <span id="end-streak">Best streak ×0</span> ·
+      <span id="end-best">Best 0</span>
+    </div>
+    <div id="end-list"></div>
+    <button class="big-button" id="again-button" type="button">↻ PLAY AGAIN</button>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

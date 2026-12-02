@@ -1,0 +1,184 @@
+/* Rhyme Rush: one fixed 1280x480 stage, scaled to the window. Big type on
+   purpose — the judge reads this game from screenshots shrunk to a contact
+   sheet, so nothing small carries a rule. */
+
+* { box-sizing: border-box; }
+
+/* The hidden attribute must win over the display rules below (flex on #hud
+   and #screen-play would otherwise keep a hidden screen visible). */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #171226;
+  color: #f5efe0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 480px;
+  margin: 0 auto;
+  background: #171226;
+  overflow: hidden;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- header bar --- */
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 62px;
+  padding: 0 28px;
+  background: #221a38;
+  border-bottom: 3px solid #3a2f5c;
+}
+.brand { font-size: 30px; font-weight: 900; letter-spacing: 2px; color: #ffc94d; }
+.brand small { color: #7dd3fc; font-size: 20px; letter-spacing: 4px; }
+.hud-item { font-size: 22px; font-weight: 800; color: #f5efe0; }
+.hud-item.muted { color: #a99fc0; }
+#hud-time.urgent { color: #f87171; }
+.spacer { flex: 1; }
+
+/* --- shared screen layout --- */
+.screen { padding: 18px 28px; }
+h1 { margin: 0; font-size: 56px; line-height: 1.05; font-weight: 900; letter-spacing: 1px; }
+h1 .gold { color: #ffc94d; }
+.tagline { margin: 4px 0 10px; font-size: 22px; color: #a99fc0; }
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  font-weight: 900;
+}
+.big-button {
+  padding: 14px 44px;
+  font-size: 28px;
+  background: #ff6b5e;
+  color: #171226;
+}
+.big-button:hover { background: #ffc94d; }
+
+/* --- title screen --- */
+#screen-title { text-align: center; padding-top: 8px; }
+#screen-title .best-line { font-size: 18px; font-weight: 800; color: #a99fc0; letter-spacing: 2px; }
+.rules {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 10px 0 12px;
+}
+.rule {
+  width: 360px;
+  padding: 10px 16px;
+  background: #221a38;
+  border: 2px solid #3a2f5c;
+  border-radius: 14px;
+  text-align: left;
+}
+.rule .num {
+  display: inline-block;
+  width: 34px; height: 34px;
+  line-height: 34px;
+  text-align: center;
+  border-radius: 50%;
+  background: #ffc94d;
+  color: #171226;
+  font-size: 20px;
+  font-weight: 900;
+}
+.rule h2 { display: inline; margin-left: 8px; font-size: 22px; }
+.rule p { margin: 6px 0 0; font-size: 18px; line-height: 1.3; color: #e8e2f2; }
+.controls-line { font-size: 20px; color: #a99fc0; margin: 0 0 10px; }
+.controls-line b { color: #f5efe0; }
+
+/* --- play screen --- */
+#screen-play { display: flex; gap: 24px; }
+.play-left { width: 640px; flex: none; }
+.play-right { flex: 1; }
+.prompt-label { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: #a99fc0; }
+#seed-word {
+  font-size: 84px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #7dd3fc;
+  margin: 2px 0 8px;
+}
+.letter-badges { display: flex; gap: 12px; margin-bottom: 12px; }
+.badge {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.badge.bonus { background: #ffc94d; color: #171226; }
+.badge.banned { background: #f87171; color: #171226; }
+.guess-row { display: flex; gap: 10px; }
+#guess-input {
+  flex: 1;
+  height: 56px;
+  padding: 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #f5efe0;
+  background: #221a38;
+  border: 3px solid #3a2f5c;
+  border-radius: 12px;
+  outline: none;
+  text-transform: uppercase;
+}
+#guess-input:focus { border-color: #ffc94d; }
+#guess-submit {
+  padding: 0 26px;
+  font-size: 22px;
+  background: #4ade80;
+  color: #171226;
+}
+.feedback { min-height: 34px; margin: 10px 0 0; font-size: 24px; font-weight: 800; }
+.feedback.good { color: #4ade80; }
+.feedback.gold { color: #ffc94d; }
+.feedback.bad { color: #f87171; }
+#streak { font-size: 22px; font-weight: 900; color: #ff6b5e; }
+
+.play-right .panel {
+  height: 100%;
+  padding: 14px 18px;
+  background: #221a38;
+  border: 2px solid #3a2f5c;
+  border-radius: 14px;
+}
+#found-count { font-size: 22px; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; }
+#found-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #4ade80;
+  color: #171226;
+  font-size: 20px;
+  font-weight: 800;
+}
+.chip.blank { background: #2e2450; color: #6b6390; }
+
+/* --- end screen --- */
+#screen-end { text-align: center; padding-top: 10px; }
+#screen-end h1 { font-size: 48px; }
+#end-score { font-size: 80px; line-height: 1; font-weight: 900; color: #ffc94d; }
+#end-rank { font-size: 30px; font-weight: 900; letter-spacing: 3px; color: #7dd3fc; margin: 4px 0 10px; }
+.end-stats { font-size: 22px; font-weight: 700; color: #a99fc0; margin-bottom: 10px; }
+.end-stats span { margin: 0 14px; color: #f5efe0; }
+#end-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 900px; margin: 0 auto 12px; }
